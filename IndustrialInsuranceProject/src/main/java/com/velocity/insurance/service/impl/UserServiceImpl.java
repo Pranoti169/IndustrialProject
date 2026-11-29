@@ -1,14 +1,20 @@
 package com.velocity.insurance.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 import com.velocity.insurance.entity.User;
 import com.velocity.insurance.exception.UserNotFoundException;
+
+import org.springframework.http.HttpStatus;
+import com.velocity.insurance.exception.KycException;
 import com.velocity.insurance.repository.UserRepository;
 import com.velocity.insurance.service.UserService;
 
 @Service
 public class UserServiceImpl implements UserService {
+
+
 
 	@Autowired
 	private UserRepository userRepository;
@@ -53,5 +59,16 @@ public class UserServiceImpl implements UserService {
 			throw new UserNotFoundException(panNumber+" is not present into database"); 
 		} 
 		return user1;
+	}
+	
+	public User creatUser(User user) {
+		user.setUserId(null);
+		return userRepository.save(user);
+	}
+
+	@Override
+	public User getUserById(Integer id) {
+		return userRepository.findById(id).orElseThrow(()-> new KycException("USER_001", "User not found", HttpStatus.NOT_FOUND));
+
 	}
 }

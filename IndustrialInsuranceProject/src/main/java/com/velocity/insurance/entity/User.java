@@ -1,17 +1,20 @@
 package com.velocity.insurance.entity;
 
+
 import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
 
 @Entity
 public class User {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int userId;
+	private Integer userId;
 	private String fullName;
 	private String email;
 	private long mobileNo;
@@ -19,12 +22,12 @@ public class User {
 	private String kycStatus;
 	private LocalDate startDate;
 	private LocalDate endDate;
-
-	public int getUserId() {
+	
+	public Integer getUserId() {
 		return userId;
 	}
 
-	public void setUserId(int userId) {
+	public void setUserId(Integer userId) {
 		this.userId = userId;
 	}
 
