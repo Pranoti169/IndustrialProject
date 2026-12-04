@@ -1,0 +1,14 @@
+# Eclipse workspace
+.metadata/
+**/.metadata/
+bin/
+**/bin/
+
+# Maven build
+target/
+**/target/
+
+# IDE files
+.project
+.classpath
+.settings/

@@ -13,7 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Profile already exists
+    // Handle Response Status Exception
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, Object>> handleResponseStatusException(
             ResponseStatusException ex) {
@@ -21,7 +21,6 @@ public class GlobalExceptionHandler {
         Map<String, Object> response = new LinkedHashMap<>();
 
         if (ex.getStatusCode() == HttpStatus.CONFLICT) {
-
             response.put("status", "ERROR");
             response.put("errorCode", "USER_001");
             response.put("message", "User profile already exists");
@@ -40,7 +39,7 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
-    // KYC Exception
+    // Handle KYC Exception
     @ExceptionHandler(KycException.class)
     public ResponseEntity<Map<String, Object>> handleKycException(
             KycException ex) {
@@ -57,4 +56,19 @@ public class GlobalExceptionHandler {
         );
     }
 
+    // Handle Runtime Exception
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String, String>> handleException(
+            RuntimeException ex) {
+
+        Map<String, String> response = new LinkedHashMap<>();
+
+        response.put("status", "ERROR");
+        response.put("message", ex.getMessage());
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.NOT_FOUND
+        );
+    }
 }

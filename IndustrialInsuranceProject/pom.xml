@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.velocity.insurance</groupId>
-	<artifactId>IndustrialInsuranceProject</artifactId>
+	<groupId>com.example</groupId>
+	<artifactId>SpringBootNewProject</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>IndustrialInsuranceProject</name>
-	<description>This is to perform basic operations for Insurance Project</description>
+	<name>SpringBootNewProject</name>
+	<description/>
 	<url/>
 	<licenses>
 		<license/>
