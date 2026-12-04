@@ -1,97 +1,65 @@
+
 package com.velocity.insurance.entity;
 
-
-import java.time.LocalDate;
-
 import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
 
 @Entity
+@Table(name = "users")
 public class User {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer userId;
-	private String fullName;
-	private String email;
-	private long mobileNo;
-	private String panNumber;
-	private String kycStatus;
-	private LocalDate startDate;
-	private LocalDate endDate;
-	
-	public Integer getUserId() {
-		return userId;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
 
-	public void setUserId(Integer userId) {
-		this.userId = userId;
-	}
+    private String fullName;
 
-	public String getFullName() {
-		return fullName;
-	}
+    private String email;
 
-	public void setFullName(String fullName) {
-		this.fullName = fullName;
-	}
+    private long mobileNo;
 
-	public String getEmail() {
-		return email;
-	}
+    private String panNumber;
 
-	public void setEmail(String email) {
-		this.email = email;
-	}
+    public Long getUserId() {
+        return userId;
+    }
 
-	public long getMobileNo() {
-		return mobileNo;
-	}
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
 
-	public void setMobileNo(long mobileNo) {
-		this.mobileNo = mobileNo;
-	}
+    public String getFullName() {
+        return fullName;
+    }
 
-	public String getPanNumber() {
-		return panNumber;
-	}
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
 
-	public void setPanNumber(String panNumber) {
-		this.panNumber = panNumber;
-	}
+    public String getEmail() {
+        return email;
+    }
 
-	public String getKycStatus() {
-		return kycStatus;
-	}
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-	public void setKycStatus(String kycStatus) {
-		this.kycStatus = kycStatus;
-	}
+    public long getMobileNo() {
+        return mobileNo;
+    }
 
-	public LocalDate getStartDate() {
-		return startDate;
-	}
+    public void setMobileNo(long mobileNo) {
+        this.mobileNo = mobileNo;
+    }
 
-	public void setStartDate(LocalDate startDate) {
-		this.startDate = startDate;
-	}
+    public String getPanNumber() {
+        return panNumber;
+    }
 
-	public LocalDate getEndDate() {
-		return endDate;
-	}
-
-	public void setEndDate(LocalDate endDate) {
-		this.endDate = endDate;
-	}
-
-	@Override
-	public String toString() {
-		return "UserSearchCriteria [userId=" + userId + ", fullName=" + fullName + ", email=" + email + ", mobileNo="
-				+ mobileNo + ", panNumber=" + panNumber + ", kycStatus=" + kycStatus + ", startDate=" + startDate
-				+ ", endDate=" + endDate + "]";
-	}
-
+    public void setPanNumber(String panNumber) {
+        this.panNumber = panNumber;
+    }
 }

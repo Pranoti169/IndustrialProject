@@ -8,9 +8,16 @@ import com.velocity.insurance.util.MessageUtil;
 @RestController
 public class PolicyRestController {
 
-	@GetMapping("/getMessage")
+	/*@GetMapping("/getMessage")
 	public String getMessage() {
 		return MessageUtil.upperCaseMessage("Hello, " + "\n" + "01st August 2026 Java Full Stack Development Batch");
+	}*/
+	
+
+	    @GetMapping("/policy/getMessage")
+	    public String getMessage() {
+	        return "Policy Controller";
+	    }
 	}
 	
-}
+

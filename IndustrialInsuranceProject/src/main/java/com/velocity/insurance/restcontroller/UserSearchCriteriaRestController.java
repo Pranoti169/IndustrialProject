@@ -17,10 +17,17 @@ public class UserSearchCriteriaRestController {
 	@Autowired 
 	private UserService userService; 
 	
-	@GetMapping("/getMessage")
+	/*@GetMapping("/getMessage")
 	public String getMessage() {
 		return MessageUtil.upperCaseMessage("Hello, " + "\n" + "01st August 2026 Java Full Stack Development Batch");
-	}
+	}*/
+	
+
+	    @GetMapping("/userSearchCriteria/getMessage")
+	    public String getMessage() {
+	        return "User Search Criteria Controller";
+	    }
+	
 	
 	@PostMapping("/saveUser") 
 	public User saveUser(@RequestBody User user) { 
