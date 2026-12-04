@@ -3,6 +3,9 @@ package com.velocity.insurance.service;
 import com.velocity.insurance.entity.KycDetails;
 
 public interface KycService {
-	public KycDetails submitKyc(KycDetails kyc);
+
+    String updateKycStatus(Integer userId, String status);
+
+    KycDetails submitKyc(KycDetails kyc);
 
 }
