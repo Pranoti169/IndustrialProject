@@ -1,6 +1,7 @@
 package com.velocity.insurance.restcontroller;
 
 import com.velocity.insurance.dto.ApiResponse;
+import com.velocity.insurance.dto.PolicyRequest;
 import com.velocity.insurance.dto.PolicyTypeRequest;
 import com.velocity.insurance.service.PolicyService;
 import jakarta.validation.Valid;
@@ -21,6 +22,7 @@ public class PolicyRestController {
 	public String getMessage() {
 		return MessageUtil.upperCaseMessage("Hello, " + "\n" + "01st August 2026 Java Full Stack Development Batch");
 	}
+	
 	@PostMapping("/types")
 	public ResponseEntity<ApiResponse> createPolicyType(
 			@Valid @RequestBody PolicyTypeRequest request) {
@@ -37,4 +39,21 @@ public class PolicyRestController {
 				HttpStatus.CREATED
 		);
 	}
+	
+    @PostMapping("/createPolicy")
+    public ResponseEntity<ApiResponse> createPolicy(
+            @Valid @RequestBody PolicyRequest request) {
+
+        policyService.createPolicy(request);
+
+        ApiResponse response = new ApiResponse(
+                "SUCCESS",
+                "Policy created successfully"
+        );
+
+        return new ResponseEntity<>(
+                response,
+                HttpStatus.CREATED
+        );
+    }
 }
