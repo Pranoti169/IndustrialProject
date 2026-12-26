@@ -1,15 +1,16 @@
 package com.velocity.insurance.restcontroller;
 
 import com.velocity.insurance.dto.ApiResponse;
+import com.velocity.insurance.dto.PolicyDetailResponse;
 import com.velocity.insurance.dto.PolicyRequest;
 import com.velocity.insurance.dto.PolicyTypeRequest;
 import com.velocity.insurance.service.PolicyService;
+import com.velocity.insurance.util.MessageUtil;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import com.velocity.insurance.util.MessageUtil;
 
 @RestController
 @RequestMapping("/api/policies")
@@ -55,5 +56,11 @@ public class PolicyRestController {
                 response,
                 HttpStatus.CREATED
         );
+    }
+
+    @GetMapping("/getPolicyById/{id}")
+    public ResponseEntity<PolicyDetailResponse> getPolicyById(@PathVariable Long id) {
+        PolicyDetailResponse response = policyService.getPolicyById(id);
+        return ResponseEntity.ok(response);
     }
 }
